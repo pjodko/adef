@@ -9,7 +9,7 @@ ADEF would keep one shared column repository per project or platform implementat
   - a classification as a measure or an attribute. For example, `account_value_original` could be a measure defined as the account value in its original currency. 
   - type
   - its default aggregation functions, attributes allowed to agregate across, required for aggregation or not allowed to aggregate over.
-  - semantic calculations: `avg_arr_by_region` - formula what to calculate over which attributes, additional conditions. So, it servers as what is called "semantic layer" today.
+  - semantic calculations: `avg_arr_by_region` - formula what to calculate over which attributes, additional conditions; a formula can also be a free text prompt resolved in usage context. So, it servers as what is called "semantic layer" today.
   - **Data quality.** Define shared checks once on the column. For example, an age column could have an illustrative upper bound of 200. Nodes using that column inherit the check.
 - **Exceptions.** ADEF would let teams override a default in a specific context. In my experience, those exceptions are surprisingly rare. Shared defaults reduce repetitive work and keep definitions consistent in the common case.
 
