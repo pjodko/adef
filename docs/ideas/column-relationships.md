@@ -14,12 +14,12 @@ A relationship names a business rule, identifies the columns that participate, a
 | Business fact | Columns | Constraint |
 | --- | --- | --- |
 | A user has a date of birth | `user_id`, `date_of_birth` | A given user ID determines at most one date of birth. |
-| A user purchased a product | `user_id`, `product_id` | Many-to-many. A user can purchase several products, and several users can purchase the same product. |
-| An order was placed by a user | `order_id`, `user_id` | Each order has exactly one user, and a user can place many orders. |
+| A user purchased a product | `buying_user_id`, `product_id` | Many-to-many. A user can purchase several products, and several users can purchase the same product. |
+| An order was placed by a user | `order_id`, `ordering_user_id` | Each order has exactly one ordering user, and a user can place many orders. |
 
-The order example connects two identifiers and also carries a functional dependency. If two records refer to the same order, they must agree on the user. Requiring every order to have a user is a separate constraint from requiring records for the same order to agree on who that user is.
+The order example connects two identifiers and also carries a functional dependency. If two records refer to the same order, they must agree on the user. 
 
-Relationships between identifiers can express the business meaning and cardinality familiar from entity–relationship diagrams. The name matters because the same identifiers can participate in several relationships. For example, a user can view a product or purchase it, and each relationship describes a different fact.
+Relationships between identifiers can express the business meaning and cardinality familiar from entity–relationship diagrams. 
 
 ### Role-playing columns
 
