@@ -9,7 +9,7 @@ Focusing on actuall columns and binding their relationships with business meanin
 
 ## One concept, different constraints
 
-A relationship names a business fact, identifies the columns that participate, and can specify constraints such as how many values may participate on each side.
+A relationship names a business rule, identifies the columns that participate, and can specify constraints such as how many values may participate on each side.
 
 | Business fact | Columns | Constraint |
 | --- | --- | --- |
@@ -20,6 +20,10 @@ A relationship names a business fact, identifies the columns that participate, a
 The order example connects two identifiers and also carries a functional dependency. If two records refer to the same order, they must agree on the user. Requiring every order to have a user is a separate constraint from requiring records for the same order to agree on who that user is.
 
 Relationships between identifiers can express the business meaning and cardinality familiar from entity–relationship diagrams. The name matters because the same identifiers can participate in several relationships. For example, a user can view a product or purchase it, and each relationship describes a different fact.
+
+### Role-playing columns
+
+A new column or a measure can be defined as specialization of its parent. For example, `buying_user_id` and `traked_user_id` can be just derivatives of `user_id`. That way a new column defines more specific semantics, but can inherit behaviors of parent, like quality checks.
 
 ## Connection to relational theory
 
